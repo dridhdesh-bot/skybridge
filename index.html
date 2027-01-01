@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#231246" />
+    <meta name="description" content="Skybridge - a tiny one-button arcade game. Hold to build the bridge, release to cross. Play free in your browser." />
+    <title>Skybridge - Hold. Build. Cross.</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23231246'/><rect x='18' y='44' width='22' height='40' rx='6' fill='%23ffd23f'/><rect x='60' y='54' width='22' height='30' rx='6' fill='%23ffd23f'/><rect x='34' y='38' width='32' height='8' rx='4' fill='%23ff8fc7'/></svg>" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Skybridge game"></canvas>
+
+      <div class="hud">
+        <button id="muteBtn" class="icon-btn" aria-label="Toggle sound" title="Sound">
+          <svg id="volOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+          </svg>
+          <svg id="volOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none" />
+            <path d="m16 9 5 6" />
+            <path d="m21 9-5 6" />
+          </svg>
+        </button>
+        <div class="score" id="scoreEl">0</div>
+        <div class="best"><span>BEST</span><b id="bestEl">0</b></div>
+      </div>
+
+      <div id="hint" class="hidden">Hold to build the bridge</div>
+
+      <div class="overlay" id="startScreen">
+        <div class="card">
+          <div class="logo" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="20" width="12" height="22" rx="4" fill="#231246" />
+              <rect x="30" y="26" width="12" height="16" rx="4" fill="#231246" />
+              <rect x="17" y="17" width="16" height="6" rx="3" fill="#231246" />
+              <circle cx="24" cy="11" r="4.5" fill="#fff" />
+            </svg>
+          </div>
+          <h1>SKYBRIDGE</h1>
+          <p class="tag">Hold. Build. Cross.</p>
+          <ul class="how">
+            <li><b>HOLD</b> anywhere to grow the bridge</li>
+            <li><b>RELEASE</b> to walk across it</li>
+            <li>Land on the next tower. Near the edge scores <b>+2</b></li>
+          </ul>
+          <button id="playBtn" class="cta">Play</button>
+          <p class="tiny">Best score: <b id="menuBest">0</b></p>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="overScreen">
+        <div class="card">
+          <div id="newBest" class="ribbon hidden">NEW BEST!</div>
+          <p class="over-label">You fell off</p>
+          <div class="big-score" id="finalScore">0</div>
+          <p class="best-line">Best score: <b id="finalBest">0</b></p>
+          <button id="againBtn" class="cta">Play again</button>
+          <button id="shareBtn" class="ghost">Share score</button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+    <script src="./game.js"></script>
+  </body>
+</html>
